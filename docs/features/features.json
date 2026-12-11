@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "name": "auth",
+      "title": "Registro e inicio de sesión con Supabase",
+      "description": "",
+      "status": "blocked",
+      "sdd": true,
+      "blockedReason": "Falta T-09: pruebas manuales de CA-05, CA-07 y CA-08 con una cuenta confirmada (ver TASKS.md)"
+    },
+    {
+      "name": "figma-ui-redesign",
+      "title": "Rediseño visual según Figma (DocuMind · Soft Intelligence)",
+      "description": "",
+      "status": "done",
+      "sdd": true
+    },
+    {
+      "name": "kmp-conversion",
+      "title": "Conversión a Kotlin Multiplatform",
+      "description": "",
+      "status": "done",
+      "sdd": true
+    },
+    {
+      "name": "notebooks-documents",
+      "title": "Cuadernos y documentos reales (crear, subir PDF y listar)",
+      "description": "",
+      "status": "done",
+      "sdd": true
+    },
+    {
+      "name": "pdf-processing",
+      "title": "Procesamiento de PDFs en el backend",
+      "description": "",
+      "status": "in_progress",
+      "sdd": true
+    }
+  ],
+  "updatedAt": "2026-12-11T10:19:26Z"
+}

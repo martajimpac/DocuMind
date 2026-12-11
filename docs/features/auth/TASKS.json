@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "feature": "auth",
+  "request": "Registro e inicio de sesión con Supabase",
+  "useSdd": true,
+  "useSddReason": "Funcionalidad que cambia el comportamiento de la app; se siguió el flujo SDD completo con SPEC y PLAN aprobados.",
+  "stage": "validation",
+  "approvals": {
+    "spec": true,
+    "plan": true,
+    "implementation": true
+  },
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Dependencias y configuración",
+      "scope": "`libs.versions.toml`, `app/build.gradle.kts` (BuildConfig desde `local.properties`), manifiesto (`INTERNET`, `android:name`), `DocuMindApplication`, `di/AppModule.kt`",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "Todos"
+      ],
+      "validation": "`assembleDebug` verde",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-02",
+      "title": "Dominio y validador",
+      "scope": "`domain/{model,repository,validation}`, `CredentialsValidatorTest`",
+      "status": "done",
+      "dependsOn": [
+        "T-01"
+      ],
+      "covers": [
+        "RF-03",
+        "CA-04"
+      ],
+      "validation": "Tests verdes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-03",
+      "title": "Repositorio Supabase",
+      "scope": "`data/repository/SupabaseAuthRepository.kt`",
+      "status": "done",
+      "dependsOn": [
+        "T-02"
+      ],
+      "covers": [
+        "RF-02",
+        "RF-04",
+        "RF-05",
+        "RF-06"
+      ],
+      "validation": "Compila",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-04",
+      "title": "Componentes compartidos",
+      "scope": "`DmPrimaryButton(enabled, loading)`, `DmPillField(enabled, errorText)`, `ObserveAsEvents`",
+      "status": "done",
+      "dependsOn": [
+        "T-01"
+      ],
+      "covers": [
+        "RF-03",
+        "RF-07"
+      ],
+      "validation": "Compila; usos existentes sin cambio de firma",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-05",
+      "title": "Login real",
+      "scope": "`LoginViewModel`, `AuthFormLayout`, `LoginScreen` sin «¿Olvidaste…?», `LoginViewModelTest`",
+      "status": "done",
+      "dependsOn": [
+        "T-02",
+        "T-04"
+      ],
+      "covers": [
+        "RF-03",
+        "RF-04",
+        "RF-07",
+        "RF-08",
+        "CA-03",
+        "CA-05",
+        "CA-06",
+        "CA-09",
+        "CA-10",
+        "CA-11",
+        "CA-12"
+      ],
+      "validation": "Tests verdes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-06",
+      "title": "Registro",
+      "scope": "`RegisterViewModel`, `RegisterScreen`, diálogo, `RegisterViewModelTest`",
+      "status": "done",
+      "dependsOn": [
+        "T-05"
+      ],
+      "covers": [
+        "RF-01",
+        "RF-02",
+        "RF-03",
+        "RF-07",
+        "CA-01",
+        "CA-02",
+        "CA-04",
+        "CA-09"
+      ],
+      "validation": "Tests verdes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-07",
+      "title": "Sesión, navegación y cerrar sesión",
+      "scope": "`SessionViewModel`, `AppNavigation`, menú del avatar, `SessionViewModelTest`",
+      "status": "done",
+      "dependsOn": [
+        "T-03",
+        "T-05",
+        "T-06"
+      ],
+      "covers": [
+        "RF-05",
+        "RF-06",
+        "CA-07",
+        "CA-08"
+      ],
+      "validation": "Tests verdes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-08",
+      "title": "Textos",
+      "scope": "`strings.xml` en inglés y español",
+      "status": "done",
+      "dependsOn": [
+        "T-05",
+        "T-06",
+        "T-07"
+      ],
+      "covers": [
+        "Todos"
+      ],
+      "validation": "Lint sin textos faltantes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-09",
+      "title": "Validación final",
+      "scope": "build, unit tests, lint, `DocumentTabBarTest`, grep design system, pruebas manuales",
+      "status": "in_progress",
+      "dependsOn": [
+        "T-01",
+        "T-02",
+        "T-03",
+        "T-04",
+        "T-05",
+        "T-06",
+        "T-07",
+        "T-08"
+      ],
+      "covers": [
+        "CA-01…CA-13"
+      ],
+      "validation": "Resultados registrados en TASKS.md",
+      "result": "parcial: CA-05, CA-07, CA-08 pendientes"
+    },
+    {
+      "id": "T-10",
+      "title": "Repositorio y dominio de recuperación",
+      "scope": "`AuthRepository` (+3 métodos), `AuthError` (+3), `SupabaseAuthRepository`, PKCE, `signUp` con `redirectUrl = null`, `FakeAuthRepository`",
+      "status": "done",
+      "dependsOn": [
+        "T-03"
+      ],
+      "covers": [
+        "RF-10…RF-13"
+      ],
+      "validation": "Compila; tests existentes verdes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-11",
+      "title": "Pantalla «¿Olvidaste tu contraseña?»",
+      "scope": "`ForgotPasswordViewModel` + `Screen`, enlace en login, test",
+      "status": "done",
+      "dependsOn": [
+        "T-10"
+      ],
+      "covers": [
+        "RF-09",
+        "RF-10",
+        "CA-14",
+        "CA-15"
+      ],
+      "validation": "Tests verdes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-12",
+      "title": "Pantalla «Nueva contraseña»",
+      "scope": "`ResetPasswordViewModel` + `Screen`, test",
+      "status": "done",
+      "dependsOn": [
+        "T-10"
+      ],
+      "covers": [
+        "RF-11…RF-13",
+        "CA-17…CA-19"
+      ],
+      "validation": "Tests verdes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-13",
+      "title": "Enlace a la app y navegación",
+      "scope": "manifiesto (`singleTask`, intent-filter), `MainActivity`, `AppNavigation` deep link + `onNewIntent`",
+      "status": "done",
+      "dependsOn": [
+        "T-11",
+        "T-12"
+      ],
+      "covers": [
+        "RF-11",
+        "CA-16",
+        "CA-18"
+      ],
+      "validation": "`assembleDebug`; `am start -d documind://…` abre la pantalla",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-14",
+      "title": "Textos y validación de la ampliación",
+      "scope": "`strings.xml` en/es; build, tests, lint, pruebas en emulador",
+      "status": "done",
+      "dependsOn": [
+        "T-11",
+        "T-12",
+        "T-13"
+      ],
+      "covers": [
+        "CA-14…CA-19"
+      ],
+      "validation": "Resultados registrados en TASKS.md",
+      "result": "Validado (ver «Registro de validación» en TASKS.md). Parcial: CA-16, CA-17 pendientes"
+    }
+  ],
+  "updatedAt": "2026-12-11T10:15:24Z"
+}

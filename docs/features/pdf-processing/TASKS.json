@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "feature": "pdf-processing",
+  "request": "Procesamiento de PDFs en el backend",
+  "useSdd": true,
+  "useSddReason": "Funcionalidad que cambia el comportamiento de la app; se siguió el flujo SDD completo con SPEC y PLAN aprobados.",
+  "stage": "implementation",
+  "approvals": {
+    "spec": true,
+    "plan": true,
+    "implementation": true
+  },
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Esquema y funciones en Supabase",
+      "scope": "`supabase/migrations/20261107104301_pdf_processing.sql`: extensión `vector`, columnas de estado en `documents`, `document_chunks` + RLS, `claim_next_document`, `complete_document_processing`, `fail_document_processing`, `reset_interrupted_processing`, `request_document_retry` (solo `service_role`). Aplicar con MCP",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-01",
+        "RF-04",
+        "RF-08",
+        "CA-04",
+        "CA-08",
+        "CA-09"
+      ],
+      "validation": "`get_advisors` sin avisos nuevos; bloque SQL que se deshace: claim doble, intento distinto, reintento doble, RLS entre dos cuentas",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-01b",
+      "title": "Intentos y motivos nuevos",
+      "scope": "`supabase/migrations/20261112105349_pdf_processing_attempts.sql`: `documents.processing_claims`, `error_reason` admite `processing_failed` y `file_missing`, nuevas versiones de `claim_next_document` (pasa a error las candidatas con 3 intentos y suma 1 al reclamar) y `request_document_retry` (contador a 0). Aplicar con MCP",
+      "status": "done",
+      "dependsOn": [
+        "T-01"
+      ],
+      "covers": [
+        "RF-06",
+        "RF-11",
+        "CA-12"
+      ],
+      "validation": "`get_advisors` sin avisos nuevos; bloque SQL que se deshace: 3 claims + reset → la siguiente fuente se reclama y la primera queda en `processing_failed`; reintento de `temporary` deja el contador en 0",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-02",
+      "title": "Embeddings y fragmentación",
+      "scope": "`backend/app/core/config.py`, `services/embedder.py`, `services/chunker.py`, `backend/requirements.txt`, `backend/Dockerfile` (etapa de tests)",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-01",
+        "RF-07",
+        "CA-02",
+        "CA-06"
+      ],
+      "validation": "pytest en Docker: ≤ 128 tokens, orden y cobertura, sin texto, 101 páginas, vector de 384",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-03",
+      "title": "Repositorio, worker y API",
+      "scope": "`repositories/supabase_repository.py`, `services/processing_worker.py`, `dependencies/auth.py`, `api/routers/processing.py`, `schemas/`, `main.py`; `SourceFileMissingError` → `file_missing` (reconoce `404` y `400` con `statusCode` 404 de Storage); FastAPI sin `/docs`, `/redoc` ni `/openapi.json`",
+      "status": "done",
+      "dependsOn": [
+        "T-01",
+        "T-01b",
+        "T-02"
+      ],
+      "covers": [
+        "RF-01…RF-03",
+        "RF-06",
+        "RF-08",
+        "CA-01",
+        "CA-04",
+        "CA-07",
+        "CA-08",
+        "CA-13",
+        "CA-15"
+      ],
+      "validation": "pytest en Docker (worker con repositorio falso, auth, endpoints, objeto inexistente con `httpx.MockTransport`, las tres rutas de documentación → 404); un PDF real procesado en local contra Supabase; respuesta real de Storage para un objeto inexistente",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-04",
+      "title": "Datos de la app",
+      "scope": "`Notebook.kt` (`NotebookSource` con los motivos `no_text`, `too_many_pages`, `processing_failed`, `file_missing`, `temporary`; desconocido → error genérico sin reintento), `NotebookDtos.kt`, `SupabaseNotebookRepository.kt`, `DocumentProcessingRepository` + implementación Ktor, `AppModule.kt`, `MainViewController.kt`, `DocuMindApplication.kt`, `app/build.gradle.kts`, red de debug",
+      "status": "pending",
+      "dependsOn": [
+        "T-03"
+      ],
+      "covers": [
+        "RF-02",
+        "RF-05",
+        "RF-08",
+        "RF-09"
+      ],
+      "validation": "`NotebookDtosTest`; `:shared:testAndroidHostTest`; `:app:assembleDebug`",
+      "result": ""
+    },
+    {
+      "id": "T-05",
+      "title": "ViewModels",
+      "scope": "`NotebookDetailViewModel` (wake tras subir, sondeo, `wake` al empezar el sondeo y cada 5 min mientras dura, reintento), `NotebooksViewModel` (wake al crear y tras crear), fake y tests",
+      "status": "pending",
+      "dependsOn": [
+        "T-04"
+      ],
+      "covers": [
+        "RF-02",
+        "RF-03",
+        "RF-05",
+        "RF-06",
+        "RF-10",
+        "CA-03",
+        "CA-05",
+        "CA-07",
+        "CA-11",
+        "CA-14"
+      ],
+      "validation": "Tests de ViewModels en `:shared:testAndroidHostTest`, incluido el `wake` periódico con reloj virtual (ninguno tras `onStop` ni sin fuentes en curso)",
+      "result": ""
+    },
+    {
+      "id": "T-06",
+      "title": "UI de la lista de fuentes",
+      "scope": "`SourcesSection.kt`, `NotebookDetailScreen.kt` (`LifecycleStartEffect`), textos EN/ES (incluidos \"no se pudo procesar\" y \"el archivo ya no está disponible\")",
+      "status": "pending",
+      "dependsOn": [
+        "T-05"
+      ],
+      "covers": [
+        "RF-05",
+        "RF-06",
+        "CA-05",
+        "CA-06",
+        "CA-12",
+        "CA-13"
+      ],
+      "validation": "`:app:assembleDebug`, lint; emulador contra backend local",
+      "result": ""
+    },
+    {
+      "id": "T-07",
+      "title": "Validación extremo a extremo en local",
+      "scope": "Emulador + backend en Docker con 512 MB / 0,1 CPU + Supabase",
+      "status": "pending",
+      "dependsOn": [
+        "T-01",
+        "T-02",
+        "T-03",
+        "T-04",
+        "T-05",
+        "T-06"
+      ],
+      "covers": [
+        "CA-01…CA-09",
+        "CA-11…CA-14"
+      ],
+      "validation": "Capturas y consultas SQL registradas en TASKS.md",
+      "result": ""
+    },
+    {
+      "id": "T-08",
+      "title": "Despliegue en Render",
+      "scope": "`render.yaml`, instrucciones; servicio creado por la persona",
+      "status": "pending",
+      "dependsOn": [
+        "T-07"
+      ],
+      "covers": [
+        "RF-08",
+        "RF-09",
+        "CA-10",
+        "CA-15"
+      ],
+      "validation": "PDF real de 100 páginas en Render; app contra la URL pública; `curl` a `/docs`, `/redoc` y `/openapi.json` → 404",
+      "result": ""
+    }
+  ],
+  "updatedAt": "2026-12-11T10:15:24Z"
+}
