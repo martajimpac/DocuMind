@@ -4,12 +4,6 @@
 **Versión de la spec revisada:** [commit, versión o fecha que permita identificarla]
 **Estado:** Borrador <!-- Borrador | En revisión | Aprobado -->
 
-<!-- PARA LA PERSONA
-Copia esta plantilla como PLAN.md junto a la SPEC.md aprobada.
-Este documento define la solución técnica. Una vez revisado, el agente puede
-derivar TASKS.md con tareas, dependencias y comprobaciones.
--->
-
 <!-- PARA EL AGENTE
 - Lee la SPEC.md aprobada, las instrucciones del proyecto y MOBILE_GUIDELINES.md.
   Si falta un documento necesario o la spec no está aprobada, indícalo antes de avanzar.
@@ -112,13 +106,13 @@ Una captura aislada no demuestra persistencia ni ausencia de peticiones de red. 
 **Limitaciones del entorno:** [qué no podrá comprobarse aquí y cómo quedará pendiente]
 
 <!-- Esta sección planifica la validación. Durante la implementación, registra
-en TASKS.md o en el informe de validación acordado los resultados y evidencias
+en TASKS.json (campo `result` de cada tarea) o en el informe de validación acordado los resultados y evidencias
 reales. Distingue pruebas ejecutadas, fallidas, no ejecutadas y bloqueadas.
 Compilar o tener tests en verde no sustituye revisar los criterios de la spec. -->
 
 ## Orden de implementación
 
-<!-- Etapas y dependencias principales. El desglose ejecutable se escribe en TASKS.md.
+<!-- Etapas y dependencias principales. El desglose ejecutable se escribe en TASKS.json.
 Incluye puntos de comprobación para avanzar con cambios pequeños. -->
 
 1. [Etapa, dependencia y comprobación]
@@ -137,7 +131,7 @@ Escribe Ninguna en las decisiones pendientes cuando estén resueltas. -->
 Comprueba que el plan cubre los requisitos, respeta las exclusiones, reutiliza
 componentes verificados y permite demostrar todos los criterios de aceptación.
 Resuelve dudas y marcadores pendientes. Si la spec cambió, revisa su impacto.
-Tras aprobar el plan, deriva TASKS.md con IDs, dependencias, referencias a RF/CA
+Tras aprobar el plan, deriva las tareas de TASKS.json con IDs, dependencias, referencias a RF/CA
 y comprobaciones. No marques una tarea terminada sin realizar su validación;
 si está bloqueada, registra el motivo.
 -->

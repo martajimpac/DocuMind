@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "feature": "notebooks-documents",
+  "request": "Cuadernos y documentos reales (crear, subir PDF y listar)",
+  "useSdd": true,
+  "useSddReason": "Funcionalidad que cambia el comportamiento de la app; se siguió el flujo SDD completo con SPEC y PLAN aprobados.",
+  "stage": "done",
+  "approvals": {
+    "spec": true,
+    "plan": true,
+    "implementation": true
+  },
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Esquema y seguridad en Supabase",
+      "scope": "`supabase/migrations/<timestamp>_notebooks_documents.sql`: tablas `notebooks` y `documents`, índices, RLS, trigger del límite de 20, funciones `create_notebook_with_document` y `add_document`, bucket `documents` (privado, 20 MB, `application/pdf`) y políticas de `storage.objects`. Aplicar con MCP `apply_migration`",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-01",
+        "RF-02",
+        "RF-03",
+        "RF-08",
+        "CA-08",
+        "CA-11"
+      ],
+      "validation": "`get_advisors` (seguridad y rendimiento) sin avisos nuevos; SQL con los JWT de dos usuarios: B no ve ni inserta en A; la fuente 21 se rechaza; una ruta de otra carpeta se rechaza",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-02",
+      "title": "Dominio y validación",
+      "scope": "`domain/model/Notebook.kt`, `PickedPdf.kt`, `domain/validation/PdfValidator.kt`, `domain/repository/NotebookRepository.kt`",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-01",
+        "RF-03",
+        "RF-05",
+        "CA-03"
+      ],
+      "validation": "`PdfValidatorTest` (vacío, 20 MB exactos, 20 MB + 1 byte, cabecera falsa, título sin \".pdf\") en `:shared:testAndroidHostTest`",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-03",
+      "title": "Repositorio Supabase y DI",
+      "scope": "`postgrest-kt` y `storage-kt` en `libs.versions.toml` y `shared/build.gradle.kts`; `data/remote/NotebookDtos.kt`; `data/repository/SupabaseNotebookRepository.kt` (subida con progreso, RPC, limpieza del objeto, errores); `di/AppModule.kt`",
+      "status": "done",
+      "dependsOn": [
+        "T-01",
+        "T-02"
+      ],
+      "covers": [
+        "RF-01…RF-05",
+        "RF-08"
+      ],
+      "validation": "`:shared:compileCommonMainKotlinMetadata` y `:app:assembleDebug` en verde; firma de `uploadAsFlow` confirmada en 3.2.6",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-04",
+      "title": "Selector de PDF y formatos",
+      "scope": "`ui/files/PdfPicker.kt` + `actual` de Android (`OpenDocument`, `OpenableColumns`, lectura en IO) y de iOS (`UIDocumentPickerViewController`, sin compilar); `ui/utils/DateFormat.kt` y `FileSizeFormat.kt` + `actual`",
+      "status": "done",
+      "dependsOn": [
+        "T-02"
+      ],
+      "covers": [
+        "RF-01",
+        "RF-02",
+        "RF-05"
+      ],
+      "validation": "`:app:assembleDebug` en verde; el selector se abre filtrado a PDF en el emulador",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-05",
+      "title": "Componente de progreso de subida",
+      "scope": "`ui/components/UploadProgressCard.kt` (nombre, barra, error con \"Retry\", `liveRegion`) con vista previa",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-04"
+      ],
+      "validation": "Búsqueda de tokens del diseño fuera de `ui/theme` y `ui/components` sin resultados; la vista previa compila",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-06",
+      "title": "ViewModel de Mis Cuadernos",
+      "scope": "`ui/screens/notebooks/NotebooksViewModel.kt` + `commonTest/.../FakeNotebookRepository.kt` + `NotebooksViewModelTest`",
+      "status": "done",
+      "dependsOn": [
+        "T-02",
+        "T-03"
+      ],
+      "covers": [
+        "RF-01",
+        "RF-04",
+        "RF-05",
+        "RF-06",
+        "CA-01",
+        "CA-04…CA-07",
+        "CA-12"
+      ],
+      "validation": "Tests: carga → Content / Empty / Error; crear → progreso → `OpenNotebook`; un solo `Job`; fallo → Retry; cancelar no deja nada",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-07",
+      "title": "Pantalla de Mis Cuadernos y navegación",
+      "scope": "`NotebooksScreen.kt` (`LazyColumn` con `contentPadding`, estados, progreso, `BackHandler` con diálogo, recarga al volver), `Routes.kt` (`NotebookDetailRoute(notebookId, title)`), `AppNavigation.kt`, textos",
+      "status": "done",
+      "dependsOn": [
+        "T-04",
+        "T-05",
+        "T-06"
+      ],
+      "covers": [
+        "RF-01",
+        "RF-04…RF-07",
+        "CA-01",
+        "CA-03…CA-07",
+        "CA-09",
+        "CA-12"
+      ],
+      "validation": "Emulador: CA-01, CA-03…CA-07, CA-09, CA-12 con capturas; Supabase consultado con MCP",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-08",
+      "title": "ViewModel del detalle",
+      "scope": "`ui/screens/detail/NotebookDetailViewModel.kt` + `NotebookDetailViewModelTest`",
+      "status": "done",
+      "dependsOn": [
+        "T-02",
+        "T-03"
+      ],
+      "covers": [
+        "RF-02",
+        "RF-04",
+        "CA-02",
+        "CA-05",
+        "CA-11",
+        "CA-12"
+      ],
+      "validation": "Tests: carga por id; añadir fuente → recuento; 20 fuentes → `canAddSource = false`; `LimitReached` del servidor; cancelar",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-09",
+      "title": "Detalle: sección de fuentes",
+      "scope": "`NotebookDetailScreen.kt` y `DocumentReaderTab.kt` (\"N sources\", \"Add source\" o aviso de límite, progreso, error, diálogo al volver atrás), textos",
+      "status": "done",
+      "dependsOn": [
+        "T-04",
+        "T-05",
+        "T-08",
+        "T-07"
+      ],
+      "covers": [
+        "RF-02",
+        "RF-04",
+        "RF-07",
+        "CA-02",
+        "CA-11",
+        "CA-12"
+      ],
+      "validation": "Emulador: CA-02, CA-11 (cuaderno de 20 fuentes preparado con SQL), CA-12",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-10",
+      "title": "Validación final",
+      "scope": "Textos en inglés y español, limpieza de textos de ejemplo sin uso, regresiones, lint, CA-08 con dos cuentas, registro de resultados",
+      "status": "done",
+      "dependsOn": [
+        "T-01",
+        "T-02",
+        "T-03",
+        "T-04",
+        "T-05",
+        "T-06",
+        "T-07",
+        "T-08",
+        "T-09"
+      ],
+      "covers": [
+        "RF-08",
+        "RF-09",
+        "CA-08",
+        "CA-10 y todas las regresiones del PLAN"
+      ],
+      "validation": "`:shared:testAndroidHostTest`, `:app:connectedDebugAndroidTest`, `lint`, `get_advisors`, búsqueda de tokens; emulador en `es-ES`; prueba con las cuentas A y B",
+      "result": "Validado (ver «Registro de validación» en TASKS.md). IOS sin compilar"
+    },
+    {
+      "id": "T-11",
+      "title": "Tiempos de espera de las subidas (ajuste del PLAN tras la validación)",
+      "scope": "`data/remote/HttpEngine.kt` (+ `actual` de Android y de iOS) y `di/AppModule.kt`: `httpEngine` con 60 s por lectura o escritura y `transferTimeout` de 5 min",
+      "status": "done",
+      "dependsOn": [
+        "T-03"
+      ],
+      "covers": [
+        "RF-04",
+        "CA-04",
+        "CA-12"
+      ],
+      "validation": "Subida de 3 MB a UMTS: antes fallaba en rojo; repetir después; tests, compilación y lint",
+      "result": "Validado (ver «Registro de validación» en TASKS.md). Validación en red lenta no concluyente, ver registro"
+    }
+  ],
+  "updatedAt": "2026-12-11T10:15:24Z"
+}

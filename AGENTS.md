@@ -1,3 +1,23 @@
+<!-- general-mobile:rules:begin -->
+# Mandatory Spec-Driven Development (SDD)
+
+For every new feature, you MUST invoke and follow the `spec-driven-development` skill and its complete workflow.
+
+* **User notification:** Immediately after invoking the SDD skill, inform the user: "I'm using the `spec-driven-development` skill to guide this task through the required specification, planning, approval, implementation, and validation stages."
+* Do not begin implementation until the specification and technical plan have been explicitly approved by the user and implementation has been explicitly authorized.
+* Never skip approval gates or bypass mandatory prerequisites.
+* Always invoke every skill applicable to the task, following its instructions and prerequisites.
+* If the SDD skill, any required skill, or the Mobile Guidelines cannot be accessed, stop and report the blocker.
+
+The SDD skill defines the workflow. Mobile Guidelines define the mobile-specific requirements and quality standards.
+
+## Git
+
+- Before completing any task, stage all files created, deleted, renamed, or intentionally modified as part of the task using Git.
+- Never stage unrelated changes.
+
+<!-- general-mobile:rules:end -->
+
 # AGENTS.md — DocuMind
 
 ## General Rules
@@ -42,3 +62,12 @@
 * Prefer configurable variants over duplicated components.
 * Check all affected screens when modifying shared components.
 * Validate UI changes for regressions.
+
+## Strings
+
+* Always put every user-visible text in the strings files (`shared/src/commonMain/composeResources/values/strings.xml` and `values-es/strings.xml`). Never write it directly in Kotlin code.
+* This includes labels, messages, errors, content descriptions, placeholders, units, and the sample texts used in `@Preview` functions.
+* Reuse an existing string before adding a new one. Add every new string in English and in Spanish.
+* Use format arguments (`%1$s`, `%1$d`) and `plurals` instead of joining texts or numbers in code.
+* Mark texts that must not be translated (brand names, symbols) with `translatable="false"`.
+* Technical values that the user never sees (keys, routes, table and column names, file paths) stay in code as constants.

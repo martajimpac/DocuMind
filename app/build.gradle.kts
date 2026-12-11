@@ -17,11 +17,11 @@ fun requiredLocalProperty(name: String): String =
         ?: throw GradleException("Missing '$name' in local.properties. See docs/features/auth/PLAN.md.")
 
 android {
-    namespace = "com.example.chatbot"
+    namespace = "com.marta.documind"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.chatbot"
+        applicationId = "com.marta.documind"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -31,6 +31,8 @@ android {
 
         buildConfigField("String", "SUPABASE_URL", "\"${requiredLocalProperty("supabase.url")}\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${requiredLocalProperty("supabase.publishableKey")}\"")
+        // DocuMind backend (Render URL, or http://10.0.2.2:8000 for a local backend in the emulator).
+        buildConfigField("String", "BACKEND_URL", "\"${requiredLocalProperty("backend.url")}\"")
     }
 
     buildTypes {

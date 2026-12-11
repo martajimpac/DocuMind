@@ -150,6 +150,7 @@
     <string name="pdf_error_too_large">Este archivo supera los 20 MB.</string>
     <string name="pdf_error_not_pdf">Este archivo no es un PDF válido.</string>
     <string name="pdf_error_read_failed">No se ha podido abrir el archivo. Prueba con otro.</string>
+    <string name="pdf_default_file_name">Sin título.pdf</string>
     <string name="upload_status_progress">Subiendo… %1$s</string>
     <string name="upload_cancel_title">¿Cancelar la subida?</string>
     <string name="upload_cancel_body">El archivo no se añadirá.</string>
@@ -158,4 +159,20 @@
     <string name="detail_add_source">Añadir fuente</string>
     <string name="detail_source_limit">Este cuaderno ha alcanzado el máximo de 20 fuentes.</string>
     <string name="detail_load_error">No hemos podido cargar este cuaderno.</string>
+    <!-- pdf-processing: estado de cada fuente -->
+    <string name="source_status_pending">Pendiente de procesar</string>
+    <string name="source_status_processing">Procesando…</string>
+    <string name="source_status_ready">Lista</string>
+    <string name="source_error_no_text">Este PDF no tiene texto que se pueda leer. Los documentos escaneados no se admiten.</string>
+    <string name="source_error_too_many_pages">Este PDF tiene más de 100 páginas.</string>
+    <string name="source_error_temporary">No se pudo procesar por un problema en el servidor.</string>
+    <string name="preview_methods_file">Métodos.pdf</string>
+    <!-- Muestras usadas solo en las funciones @Preview -->
+    <string name="preview_opened_just_now">Abierto hace un momento</string>
+    <string name="preview_continue_conversation">Continúa tu conversación</string>
+    <string name="preview_surface_card">Tarjeta de superficie</string>
+    <string name="preview_file_name">Informe anual 2024.pdf</string>
+    <string name="preview_appendix_file">Anexo.pdf</string>
+    <string name="preview_brand_guidelines">Guía de marca</string>
+    <string name="preview_research_file">Resumen de investigación.pdf</string>
 </resources>

@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "feature": "figma-ui-redesign",
+  "request": "Rediseño visual según Figma (DocuMind · Soft Intelligence)",
+  "useSdd": true,
+  "useSddReason": "Funcionalidad que cambia el comportamiento de la app; se siguió el flujo SDD completo con SPEC y PLAN aprobados.",
+  "stage": "done",
+  "approvals": {
+    "spec": true,
+    "plan": true,
+    "implementation": true
+  },
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Tokens de color del Figma",
+      "scope": "`ui/theme/Color.kt`: paleta; `Theme.kt`: `lightColorScheme` fijo (sin color dinámico ni oscuro) + `DocuMindTheme.colors` (éxito #4D9275, asa #D7D5CF) vía `CompositionLocal`",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-01",
+        "CA-01",
+        "CA-12"
+      ],
+      "validation": "`assembleDebug` OK",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-02",
+      "title": "Formas, espaciado y elevación",
+      "scope": "Crear `ui/theme/Shape.kt` (8/12/16/20/28 dp, píldora) y `Dimens.kt`",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-07"
+      ],
+      "validation": "`assembleDebug` OK",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-03",
+      "title": "Fuente Inter y tipografía",
+      "scope": "Descargar Inter 400/500/600/700 (rsms/inter, OFL) a `res/font/inter_*.ttf`; `Type.kt` con la escala 28…10 sp e interlineados 1.5–1.55",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-01"
+      ],
+      "validation": "`assembleDebug` OK; tamaño APK anotado",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-04",
+      "title": "Barras del sistema y fondo de arranque",
+      "scope": "`MainActivity`: `enableEdgeToEdge(SystemBarStyle.light(...))` en ambas barras, `isNavigationBarContrastEnforced = false`; `themes.xml`: `windowBackground` crema",
+      "status": "done",
+      "dependsOn": [
+        "T-01"
+      ],
+      "covers": [
+        "CA-12",
+        "CA-10"
+      ],
+      "validation": "Captura en modo claro y oscuro (`cmd uimode night yes`)",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-05",
+      "title": "Iconos del Figma como vectores",
+      "scope": "Descargar SVG de los frames 3:1489, 3:1568, 3:1632, 19:360; convertir a `res/drawable/ic_*.xml` (script en el scratchpad, no en el repo); un drawable por icono distinto",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-09",
+        "CA-09"
+      ],
+      "validation": "`assembleDebug` OK; cada icono revisado visualmente en T11–T17",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-06",
+      "title": "Textos EN/ES y nombre DocuMind",
+      "scope": "`res/values/strings.xml` (EN, copia del Figma, `app_name` = \"DocuMind\" no traducible, `plurals`); crear `res/values-es/strings.xml`; título por defecto de `AppNavigation.kt` desde recurso",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-10",
+        "RF-11",
+        "CA-11",
+        "CA-13"
+      ],
+      "validation": "`lintDebug` sin `MissingTranslation`; `grep -ri chatbot app/src/main/res` sin textos visibles",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-07",
+      "title": "Básicos",
+      "scope": "`DmSurfaceCard`, `DmPrimaryButton` (52 dp/15 sp, icono opcional), `DmPillField`, `DmIconButton` (plano / con borde, 48 dp), `DmIconTile` (acento / suave / con borde), `DmAvatar`",
+      "status": "done",
+      "dependsOn": [
+        "T-01",
+        "T-02",
+        "T-03"
+      ],
+      "covers": [
+        "RF-07"
+      ],
+      "validation": "`assembleDebug` OK; previews compilan",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-08",
+      "title": "Cabecera y pestañas de documento",
+      "scope": "`DocumentTopBar` (insets `statusBars`), `DocumentTabBar` + `DocumentTab` sin estado, `selectable(role = Role.Tab)`, insets `navigationBars`",
+      "status": "done",
+      "dependsOn": [
+        "T-05",
+        "T-07"
+      ],
+      "covers": [
+        "RF-05",
+        "CA-05"
+      ],
+      "validation": "`assembleDebug` OK",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-09",
+      "title": "Contenido de documento",
+      "scope": "`HighlightedPassage`, `DocumentCover`, `DocumentListItem`, `CitationCard`, `SectionHeader`",
+      "status": "done",
+      "dependsOn": [
+        "T-05",
+        "T-07"
+      ],
+      "covers": [
+        "RF-02",
+        "RF-03",
+        "RF-04",
+        "RF-07"
+      ],
+      "validation": "`assembleDebug` OK",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-10",
+      "title": "Hoja \"Original source\"",
+      "scope": "`CitationSourceSheetContent` solo con `@Preview`, sin conectarla a ninguna acción",
+      "status": "done",
+      "dependsOn": [
+        "T-07",
+        "T-09"
+      ],
+      "covers": [
+        "RF-06",
+        "CA-06"
+      ],
+      "validation": "Preview renderizado (o comprobación pendiente en Android Studio registrada)",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-11",
+      "title": "Detalle del cuaderno",
+      "scope": "`NotebookDetailScreen.kt`: `Scaffold` con `DocumentTopBar` + `DocumentTabBar`; `enum` Chat/Document/Lab, inicial Chat, `rememberSaveable`",
+      "status": "done",
+      "dependsOn": [
+        "T-08"
+      ],
+      "covers": [
+        "RF-05",
+        "CA-05"
+      ],
+      "validation": "Captura; rotación conserva la pestaña",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-12",
+      "title": "Chat",
+      "scope": "`ChatTab.kt` según 3:1568: burbuja de usuario, asistente sin burbuja, marcadores [n] violeta, `CitationCard`, copiar, compositor con `imePadding`, aviso; se quitan chips y horas; envío local se conserva",
+      "status": "done",
+      "dependsOn": [
+        "T-09",
+        "T-11"
+      ],
+      "covers": [
+        "RF-03",
+        "CA-03"
+      ],
+      "validation": "Captura vs Figma; enviar mensaje añade burbuja y vacía el campo; teclado no tapa el compositor",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-13",
+      "title": "Document",
+      "scope": "Renombrar `FuentesTab.kt` → `DocumentReaderTab.kt`; página PDF de ejemplo + controles del lector (sin funcionalidad)",
+      "status": "done",
+      "dependsOn": [
+        "T-09",
+        "T-11"
+      ],
+      "covers": [
+        "RF-04",
+        "CA-04"
+      ],
+      "validation": "Captura vs 3:1632",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-14",
+      "title": "Biblioteca",
+      "scope": "`NotebooksScreen.kt` según 3:1489: cabecera de marca + avatar, \"Your library\", tarjeta \"Create new notebook\", buscador, \"Recent notebooks\", 3 `DocumentListItem` (claves estables), aviso de privacidad; se quitan FAB, carrusel y lista duplicada; \"Start\" y tarjetas navegan al detalle",
+      "status": "done",
+      "dependsOn": [
+        "T-07",
+        "T-09"
+      ],
+      "covers": [
+        "RF-02",
+        "CA-02"
+      ],
+      "validation": "Captura vs Figma; navegación al detalle y vuelta",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-15",
+      "title": "Login",
+      "scope": "Restilizar con `DmSurfaceCard`, `DmPillField`, `DmPrimaryButton`, marca `DmIconTile` + \"DocuMind\"; mismos campos y acciones; `imePadding`",
+      "status": "done",
+      "dependsOn": [
+        "T-07"
+      ],
+      "covers": [
+        "RF-08",
+        "RF-11",
+        "CA-08",
+        "CA-13"
+      ],
+      "validation": "Captura antes/después; ver/ocultar contraseña; login navega",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-16",
+      "title": "Lab",
+      "scope": "Restilizar `LabTab.kt` con componentes compartidos e `Icons.Outlined.*`; mismo contenido y acciones",
+      "status": "done",
+      "dependsOn": [
+        "T-07",
+        "T-11"
+      ],
+      "covers": [
+        "RF-08",
+        "CA-08",
+        "CA-09"
+      ],
+      "validation": "Captura antes/después",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-17",
+      "title": "Test de pestañas",
+      "scope": "Crear `app/src/androidTest/…/DocumentTabBarTest.kt`: al pulsar cada pestaña solo ella está `isSelected()`",
+      "status": "done",
+      "dependsOn": [
+        "T-08"
+      ],
+      "covers": [
+        "CA-05"
+      ],
+      "validation": "`connectedDebugAndroidTest` OK",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-18",
+      "title": "Revisión de estilos únicos",
+      "scope": "`grep` de `Color(0x`, `fontSize`, `RoundedCornerShape(`, `.sp` fuera de `ui/theme` y `ui/components` = 0",
+      "status": "done",
+      "dependsOn": [
+        "T-11",
+        "T-12",
+        "T-13",
+        "T-14",
+        "T-15",
+        "T-16"
+      ],
+      "covers": [
+        "RF-07",
+        "CA-07"
+      ],
+      "validation": "Salida del `grep`",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-19",
+      "title": "Validación completa en emulador",
+      "scope": "Skill `mobiai-mobile-verification`; `Medium_Phone`: capturas vs Figma, EN/ES, modo oscuro, `font_scale 2.0`, gestos y 3 botones, regresiones (login → biblioteca → detalle → atrás); `lintDebug`; informe de componentes reutilizados/creados/duplicaciones (AGENTS.md); staging de los archivos de la tarea",
+      "status": "done",
+      "dependsOn": [
+        "T-01",
+        "T-02",
+        "T-03",
+        "T-04",
+        "T-05",
+        "T-06",
+        "T-07",
+        "T-08",
+        "T-09",
+        "T-10",
+        "T-11",
+        "T-12",
+        "T-13",
+        "T-14",
+        "T-15",
+        "T-16",
+        "T-17",
+        "T-18"
+      ],
+      "covers": [
+        "CA-01…CA-13"
+      ],
+      "validation": "Resultados registrados en TASKS.md",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    }
+  ],
+  "updatedAt": "2026-12-11T10:15:24Z"
+}

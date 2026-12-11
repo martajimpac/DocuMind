@@ -156,6 +156,7 @@
     <string name="pdf_error_too_large">This file is larger than 20 MB.</string>
     <string name="pdf_error_not_pdf">This file is not a valid PDF.</string>
     <string name="pdf_error_read_failed">This file couldn't be opened. Try another one.</string>
+    <string name="pdf_default_file_name">Untitled.pdf</string>
     <string name="upload_status_progress">Uploading… %1$s</string>
     <string name="upload_cancel_title">Cancel the upload?</string>
     <string name="upload_cancel_body">The file won't be added.</string>
@@ -164,4 +165,25 @@
     <string name="detail_add_source">Add source</string>
     <string name="detail_source_limit">This notebook has reached the maximum of 20 sources.</string>
     <string name="detail_load_error">We couldn't load this notebook.</string>
+    <!-- pdf-processing: state of each source -->
+    <string name="source_status_pending">Waiting to be processed</string>
+    <string name="source_status_processing">Processing…</string>
+    <string name="source_status_ready">Ready</string>
+    <string name="source_error_no_text">This PDF has no text that can be read. Scanned documents aren't supported.</string>
+    <string name="source_error_too_many_pages">This PDF has more than 100 pages.</string>
+    <string name="source_error_temporary">Processing failed because of a problem on the server.</string>
+    <string name="preview_methods_file">Methods.pdf</string>
+    <!-- File sizes: unit symbols, not translated -->
+    <string name="file_size_kb" translatable="false">%1$s KB</string>
+    <string name="file_size_mb" translatable="false">%1$s MB</string>
+
+    <!-- Sample texts used only in @Preview functions -->
+    <string name="preview_cover_title" translatable="false">N / 24</string>
+    <string name="preview_opened_just_now">Opened just now</string>
+    <string name="preview_continue_conversation">Continue your conversation</string>
+    <string name="preview_surface_card">Surface card</string>
+    <string name="preview_file_name">Annual report 2024.pdf</string>
+    <string name="preview_appendix_file">Appendix.pdf</string>
+    <string name="preview_brand_guidelines">Brand Guidelines</string>
+    <string name="preview_research_file">Research summary.pdf</string>
 </resources>

@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "general-mobile@ia-skills": true,
+    "android@ia-skills": true,
+    "ios@ia-skills": true,
+    "kmp@ia-skills": true
+  }
+}

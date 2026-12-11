@@ -1,0 +1,19 @@
+# Render Blueprint for the DocuMind backend (feature pdf-processing, SPEC RF-09).
+# Create it from the Render Dashboard: New > Blueprint > this repository.
+# Secrets are not stored here: Render asks for the values marked sync: false.
+services:
+  - type: web
+    name: documind-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      # Supabase Dashboard > Settings > API Keys > Secret key (sb_secret_...).
+      - key: SUPABASE_SECRET_KEY
+        sync: false

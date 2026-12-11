@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "feature": "kmp-conversion",
+  "request": "Conversión a Kotlin Multiplatform",
+  "useSdd": true,
+  "useSddReason": "Funcionalidad que cambia el comportamiento de la app; se siguió el flujo SDD completo con SPEC y PLAN aprobados.",
+  "stage": "done",
+  "approvals": {
+    "spec": true,
+    "plan": true,
+    "implementation": true
+  },
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Configurar Gradle",
+      "scope": "`settings.gradle.kts` (`:shared`), `build.gradle.kts`, `libs.versions.toml`, `shared/build.gradle.kts`, `gradle.properties`",
+      "status": "done",
+      "dependsOn": [],
+      "covers": [
+        "RF-02",
+        "RF-04"
+      ],
+      "validation": "Gradle configura `:shared` y lista las tareas de Android e iOS",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-02",
+      "title": "Mover código y recursos",
+      "scope": "`git mv` de `data`, `di`, `domain`, `navigation`, `ui` y de los recursos a `shared/src/commonMain`; R → Res; `Type.kt`/`Theme.kt`; `formatPercent`; `Clock`",
+      "status": "done",
+      "dependsOn": [
+        "T-01"
+      ],
+      "covers": [
+        "RF-02"
+      ],
+      "validation": "`:shared:compileCommonMainKotlinMetadata` y `:shared:compileAndroidMain` verdes",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-03",
+      "title": "Navegación, DI y entrada Android",
+      "scope": "`Routes.kt`, `ResetLink.kt`, `AppNavigation.kt`, `App.kt`, `AppModule.kt` (`initKoin`), `MainActivity`, `DocuMindApplication`, `MainViewController` (iOS)",
+      "status": "done",
+      "dependsOn": [
+        "T-02"
+      ],
+      "covers": [
+        "RF-01",
+        "RF-03",
+        "RF-04"
+      ],
+      "validation": "`:app:assembleDebug` verde",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-04",
+      "title": "Tests compartidos",
+      "scope": "Tests a `commonTest` con `kotlin.test`, `MainDispatcherTest`, `ResetLinkTest`; `DocumentTabBarTest` con `getString`",
+      "status": "done",
+      "dependsOn": [
+        "T-02",
+        "T-03"
+      ],
+      "covers": [
+        "RF-05",
+        "CA-06"
+      ],
+      "validation": "`:shared:testAndroidHostTest`",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-05",
+      "title": "Textos equivalentes",
+      "scope": "`%d` → `%1$d`; quitar `\\'`; comillas → ` `",
+      "status": "done",
+      "dependsOn": [
+        "T-02"
+      ],
+      "covers": [
+        "RF-01",
+        "CA-01"
+      ],
+      "validation": "Decodificar los `.cvr` generados",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    },
+    {
+      "id": "T-06",
+      "title": "Validación",
+      "scope": "Build, tests, lint, tests instrumentados, búsqueda de tokens del diseño, emulador",
+      "status": "done",
+      "dependsOn": [
+        "T-01",
+        "T-02",
+        "T-03",
+        "T-04",
+        "T-05"
+      ],
+      "covers": [
+        "CA-01…CA-06"
+      ],
+      "validation": "Resultados en TASKS.md",
+      "result": "Validado (ver «Registro de validación» en TASKS.md)"
+    }
+  ],
+  "updatedAt": "2026-12-11T10:15:24Z"
+}

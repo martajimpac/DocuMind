@@ -22,7 +22,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Chatbot"
+rootProject.name = "DocuMind"
 include(":app")
 include(":shared")
  
