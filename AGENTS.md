@@ -42,3 +42,12 @@
 * Prefer configurable variants over duplicated components.
 * Check all affected screens when modifying shared components.
 * Validate UI changes for regressions.
+
+## Strings
+
+* Always put every user-visible text in the strings files (`shared/src/commonMain/composeResources/values/strings.xml` and `values-es/strings.xml`). Never write it directly in Kotlin code.
+* This includes labels, messages, errors, content descriptions, placeholders, units, and the sample texts used in `@Preview` functions.
+* Reuse an existing string before adding a new one. Add every new string in English and in Spanish.
+* Use format arguments (`%1$s`, `%1$d`) and `plurals` instead of joining texts or numbers in code.
+* Mark texts that must not be translated (brand names, symbols) with `translatable="false"`.
+* Technical values that the user never sees (keys, routes, table and column names, file paths) stay in code as constants.
